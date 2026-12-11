@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.db
+*.db-*
+backups
+reconstruction_jobs
+static/uploads
+static/models
+.git
+.env

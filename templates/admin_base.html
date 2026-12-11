@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<nav class="admin-tabs" aria-label="เมนูผู้ดูแล">{% for href,label in [('/admin','ภาพรวม / ประกาศรถ'),('/admin/data-quality','ตรวจคุณภาพข้อมูล'),('/admin/cars-transfer','นำเข้า / ส่งออกรถ'),('/admin/users','สมาชิกและสิทธิ์'),('/admin/comparables','ราคาเปรียบเทียบ'),('/admin/audit','ประวัติการทำงาน'),('/admin/backups','สำรองและกู้คืน')] %}<a href="{{ href }}" {% if request.url.path==href or (href!='/admin' and request.url.path.startswith(href+'/')) %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% block admin_content %}{% endblock %}{% endblock %}

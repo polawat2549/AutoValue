@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel auth-panel">
+  <span class="eyebrow">บัญชี AUTOVALUE</span>
+  <h1>{% if mode == 'register' %}สมัครสมาชิก{% elif mode == 'forgot' %}ลืมรหัสผ่าน{% elif mode == 'reset' %}ตั้งรหัสผ่านใหม่{% else %}เข้าสู่ระบบ{% endif %}</h1>
+  <p>{% if mode == 'register' %}สร้างบัญชีเพื่อเพิ่มและจัดการประกาศรถของคุณ{% elif mode == 'forgot' %}กรอกอีเมลที่ใช้สมัคร เราจะส่งรหัส OTP สำหรับตั้งรหัสผ่านใหม่{% elif mode == 'reset' %}กรอกรหัส OTP ที่ส่งไปยังอีเมล และตั้งรหัสผ่านใหม่{% else %}เข้าสู่ระบบเพื่อดูและจัดการรถของคุณ{% endif %}</p>
+  {% if info %}<p class="notice" role="status">{{ info }}</p>{% endif %}
+  <p role="alert">{{ error }}</p>
+  {% if next_target == "/favorites" and mode == 'login' %}<p class="notice">เข้าสู่ระบบเพื่อดูรายการโปรดของคุณ แล้วระบบจะพากลับมาหน้านี้</p>{% endif %}
+  {% if mode == 'forgot' %}
+  <form method="post" action="/forgot-password">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>อีเมลที่ใช้สมัคร<input type="email" name="email" value="{{ email }}" autocomplete="email" maxlength="254" required></label>
+    <button>ส่งรหัส OTP</button>
+  </form>
+  {% elif mode == 'reset' %}
+  <form method="post" action="/reset-password">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="email" value="{{ email }}">
+    <label>รหัส OTP 6 หลัก<input type="text" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+    <label>รหัสผ่านใหม่<input type="password" name="new_password" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
+    <button>ตั้งรหัสผ่านใหม่</button>
+  </form>
+  {% else %}
+  <form method="post">
+    <input type="hidden" name="next" value="{{ next_target }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if mode == 'register' %}<label>ชื่อที่แสดง<input name="name" autocomplete="name" required></label>{% endif %}
+    <label>อีเมล<input type="email" name="email" value="{{ email }}" autocomplete="email" placeholder="you@example.com" required></label>
+    <label>รหัสผ่าน<input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" minlength="8" maxlength="1024" aria-describedby="password-help" required></label>
+    <p class="field-help" id="password-help">รหัสผ่านอย่างน้อย 8 ตัวอักษร</p>
+    <button>{{ 'สร้างบัญชี' if mode == 'register' else 'เข้าสู่ระบบ' }}</button>
+  </form>
+  {% endif %}
+  <p class="auth-switch">
+    {% if mode == 'register' %}มีบัญชีแล้ว? <a href="/login?next={{ next_target|urlencode }}">เข้าสู่ระบบ</a>
+    {% elif mode == 'login' %}<a href="/forgot-password">ลืมรหัสผ่าน?</a><br>ยังไม่มีบัญชี? <a href="/register?next={{ next_target|urlencode }}">สมัครสมาชิก</a>
+    {% elif mode == 'forgot' %}<a href="/login">กลับเข้าสู่ระบบ</a>
+    {% elif mode == 'reset' %}<a href="/forgot-password">ขอรหัส OTP ใหม่</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

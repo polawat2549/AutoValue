@@ -1,0 +1,1 @@
+<nav class="admin-pagination" aria-label="เปลี่ยนหน้า">{% if p>1 %}<a class="button button-secondary" href="{{ previous }}">← ก่อนหน้า</a>{% endif %}<span>หน้า {{ p }} / {{ pages }}</span>{% if p<pages %}<a class="button button-secondary" href="{{ next }}">ถัดไป →</a>{% endif %}</nav>

@@ -1,0 +1,5 @@
+brand,model,trim,year,mileage,price,source,source_url,currency,price_basis,price_before_tax,vat_percent,evidence_url,retrieved_at,verified_at,listing_updated_at,evidence_kind,rights_status,listing_status,notes
+Toyota,Corolla Altis,1.6 G,2021,60000,438700,Synthetic test fixture,https://example.invalid/listings/1,THB,tax_inclusive,410000,7,https://example.invalid/listings/1,2026-11-12,,,cached_observation,unknown,unknown,Invented data for tests.
+Toyota,Corolla Altis,1.6 G,2020,70000,449400,Synthetic test fixture,https://example.invalid/listings/2,THB,tax_inclusive,420000,7,https://example.invalid/listings/2,2026-11-12,,,cached_observation,unknown,unknown,Invented data for tests.
+Toyota,Corolla Altis,1.6 G,2021,80000,460100,Synthetic test fixture,https://example.invalid/listings/3,THB,tax_inclusive,430000,7,https://example.invalid/listings/3,2026-11-12,,,cached_observation,unknown,unknown,Invented data for tests.
+Toyota,Corolla Altis,1.6 G,2020,90000,470800,Synthetic test fixture,https://example.invalid/listings/4,THB,tax_inclusive,440000,7,https://example.invalid/listings/4,2026-11-12,,,cached_observation,unknown,unknown,Invented data for tests.

@@ -1,0 +1,22 @@
+# Applying this blueprint provisions a paid service and disk. Review costs in Render first.
+services:
+  - type: web
+    name: autovalue
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: autovalue-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: AUTOVALUE_DATA_DIR
+        value: /var/data
+      - key: SITE_URL
+        sync: false
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: ALLOW_INDEXING
+        value: "1"
+      - key: SEED_DEMO
+        value: "1"
