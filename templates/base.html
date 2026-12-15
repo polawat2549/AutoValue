@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}">
+    <meta name="robots" content="{{ robots }}">
+    {% if canonical %}
+      <link rel="canonical" href="{{ canonical }}">
+      <meta property="og:url" content="{{ canonical }}">
+    {% endif %}
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description" content="{{ seo_description }}">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/static/style.css?v=20261215-layout">
+    <script src="/static/search-return.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+    {% include "components/navbar.html" %}
+    <main id="main-content">
+      <p class="notice"><strong>AutoValue DEMO</strong> · รถและราคาเป็นข้อมูลสมมติทั้งหมด ใช้ทดลองเท่านั้น กรุณาอย่ากรอกข้อมูลส่วนตัว</p>
+      {% block content %}{% endblock %}
+    </main>
+    {% include "components/footer.html" %}
+  </body>
+</html>

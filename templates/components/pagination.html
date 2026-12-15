@@ -1,0 +1,10 @@
+{% if not error and (previous or following) %}
+  <nav class="admin-pagination" aria-label="หน้าผลค้นหา">
+    {% if previous %}
+      <a href="{{ previous }}">← ก่อนหน้า</a>
+      {% endif %}<span>หน้า {{ number }}</span>
+      {% if following %}
+        <a href="{{ following }}">ถัดไป →</a>
+      {% endif %}
+      </nav>
+    {% endif %}

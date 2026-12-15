@@ -1,0 +1,49 @@
+<section class="panel" id="car-search" aria-labelledby="search-title">
+  <h2 class="panel-title" id="search-title">คุณกำลังมองหารถแบบไหน?</h2>
+  <p class="muted">กรอกเฉพาะเงื่อนไขที่ต้องการ หรือค้นหาเพื่อดูรถทั้งหมด</p>
+  <form id="search-form" class="search search-controls" method="get" action="/" rel="noopener">
+    <label for="search-q">
+      ยี่ห้อหรือรุ่นรถ<input id="search-q" name="q" placeholder="เช่น ยาริส หรือ Toyota Altis" value="{{ q }}">
+    </label>
+    <label for="search-brand">
+      ยี่ห้อ<input id="search-brand" name="brand" placeholder="เช่น Toyota" value="{{ brand }}">
+    </label>
+    <label for="search-budget">
+      งบสูงสุด (บาท)<input id="search-budget"
+                           name="max_price"
+                           type="number"
+                           min="0"
+                           placeholder="ไม่จำกัดงบ"
+                           max="100000000"
+                           step="1"
+                           aria-describedby="budget-help"
+                           value="{{ max_price if max_price and max_price != '0' else '' }}">
+    </label>
+    <label>
+      จังหวัด<input name="province" list="provinces" value="{{ province }}" placeholder="ทุกจังหวัด" maxlength="50">
+    </label>
+    <datalist id="provinces">
+      {% for area in provinces %}
+        <option value="{{ area }}"></option>
+      {% endfor %}
+    </datalist>
+    <label>
+      สถานะ<select name="sale_status">
+      <option value="">พร้อมขายและจองแล้ว</option>
+      {% for key,text in statuses.items() %}<option value="{{ key }}" {% if sale_status==key %}selected{% endif %}>{{ text }}</option>
+    {% endfor %}
+    </select>
+  </label>
+  <label class="search-sort" for="search-sort">
+    เรียงตาม<select id="search-sort" name="sort">
+    {% for value, option in sort_options.items() %}<option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ option[0] }}</option>
+  {% endfor %}
+  </select>
+</label>
+<button>ค้นหารถ</button>
+</form>
+<p id="budget-help" class="field-help">เว้นว่างเพื่อไม่จำกัดงบ</p>
+{% if error %}
+  <p role="alert" class="notice">{{ error }}</p>
+{% endif %}
+</section>

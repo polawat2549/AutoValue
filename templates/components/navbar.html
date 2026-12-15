@@ -1,0 +1,13 @@
+<header>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="AutoValue หน้าหลัก"><span class="brand-mark" aria-hidden="true">A</span>AutoValue</a>
+    <nav aria-label="เมนูหลัก">
+      {% set path = request.url.path %}
+      <a href="/" {% if path == '/' %}aria-current="page"{% endif %}>ค้นหารถ</a>
+      <a href="/finance" {% if path == '/finance' %}aria-current="page"{% endif %}>คำนวณค่าผ่อน</a>
+      <a href="/compare">เปรียบเทียบ {{ comparison_ids|length }}/3</a>
+      <a href="/estimate" {% if path == '/estimate' %}aria-current="page"{% endif %}>ทดลองประเมินราคา</a>
+      <a href="/favorites" {% if path == '/favorites' %}aria-current="page"{% endif %}>รายการโปรด · {{ favorite_ids|length }}</a>
+    </nav>
+  </div>
+</header>

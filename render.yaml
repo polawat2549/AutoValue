@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: autovalue-demo-polawat2549
+    runtime: docker
+    repo: https://github.com/polawat2549/AutoValue
+    branch: deploy
+    region: singapore
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /health

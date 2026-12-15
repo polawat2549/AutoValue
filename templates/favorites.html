@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="eyebrow">รถที่คุณสนใจ</span>
+      <h1>รายการโปรดของฉัน</h1>
+      <p>บันทึกรถไว้กลับมาดูภายหลัง หรือเลือกเปรียบเทียบก่อนตัดสินใจ</p>
+    </div>
+    <a class="button button-secondary" href="/compare">เปรียบเทียบรถ {{ comparison_ids|length }} / 3 คัน</a>
+  </section>
+  <p class="muted">บันทึกไว้ {{ total }} คัน · เก็บไว้ในเบราว์เซอร์นี้ 30 วัน</p>
+  <div class="cards">
+    {% for entry in entries %}
+      {% with car = entry.car %}
+        {% include "components/car_card.html" %}
+      {% endwith %}
+    {% else %}
+      <section class="empty-state">
+        <h2>ยังไม่มีรถในรายการโปรด</h2>
+        <p>กด “บันทึกไว้” บนประกาศรถที่สนใจ แล้วกลับมาดูได้ที่นี่</p>
+        <a class="button" href="/">เริ่มค้นหารถ</a>
+      </section>
+    {% endfor %}
+  </div>
+{% endblock %}
