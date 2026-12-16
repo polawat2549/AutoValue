@@ -1,0 +1,6 @@
+-r requirements.txt
+ruff==0.17.7
+pytest==9.2.0
+djlint==1.54.8
+aiosmtpd==1.4.6
+trustme==1.2.1

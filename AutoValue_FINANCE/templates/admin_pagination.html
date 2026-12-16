@@ -1,0 +1,10 @@
+{% set query = {"q": q, "status": status} if status is defined else {"q": q} %}
+<nav class="admin-pagination" aria-label="{{ pagination_label|default('เปลี่ยนหน้า') }}">
+  {% if p > 1 %}
+    <a class="button button-secondary" href="?{{ query|urlencode }}&amp;p={{ p - 1 }}">← ก่อนหน้า</a>
+  {% endif %}
+  <span>หน้า {{ p }} / {{ pages }}</span>
+  {% if p < pages %}
+    <a class="button button-secondary" href="?{{ query|urlencode }}&amp;p={{ p + 1 }}">ถัดไป →</a>
+  {% endif %}
+</nav>

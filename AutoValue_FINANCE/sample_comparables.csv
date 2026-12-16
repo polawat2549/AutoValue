@@ -1,0 +1,8 @@
+brand,model,trim,year,mileage,price,source,source_url
+Toyota,Corolla Altis,1.8,2021,55000,549000,DEMO,
+Toyota,Corolla Altis,1.8,2021,72000,525000,DEMO,
+Toyota,Corolla Altis,1.8,2020,80000,489000,DEMO,
+Toyota,Corolla Altis,1.8,2022,43000,585000,DEMO,
+Honda,Civic,1.8,2021,52000,659000,DEMO,
+Honda,Civic,1.8,2020,68000,625000,DEMO,
+Honda,Civic,1.8,2022,38000,699000,DEMO,

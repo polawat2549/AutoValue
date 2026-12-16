@@ -1,0 +1,13 @@
+{
+  "name": "autovalue-checks",
+  "private": true,
+  "scripts": {
+    "types": "pyright",
+    "format": "prettier --write \"static/*.{js,mjs,css}\" \"static/css/*.css\"",
+    "check": "prettier --check \"static/*.{js,mjs,css}\" \"static/css/*.css\""
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "pyright": "1.1.414"
+  }
+}

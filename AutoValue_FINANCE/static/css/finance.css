@@ -1,0 +1,29 @@
+.finance-flow {
+  max-width: 900px;
+  margin: auto;
+}
+.finance-flow fieldset {
+  min-width: 0;
+}
+.finance-flow legend {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.finance-flow > button {
+  margin: 16px 0;
+}
+.finance-flow [hidden] {
+  display: none;
+}
+.finance-flow .panel {
+  margin-top: 20px;
+}
+.gallery:empty {
+  display: none;
+}
+.gallery p {
+  padding: 20px;
+}
+.panel details ul {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% macro number(name, label, value=none, min=0, max=100000000, step=1, placeholder=none) %}
+  <label for="fin-{{ name }}">
+    {{ label }}
+    <input id="fin-{{ name }}" name="{{ name }}" type="number" required
+           min="{{ min }}" max="{{ max }}" step="{{ step }}"
+           {% if value is not none %}value="{{ value }}"{% endif %}
+           {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+  </label>
+{% endmacro %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="eyebrow">วางแผนก่อนซื้อรถ</span>
+      <h1>
+        ผ่อนเดือนละเท่าไร
+        <br>
+        แล้วจะเหลือใช้เท่าไร?
+      </h1>
+      <p>ดูค่างวดก่อน แล้วเลือกกรอกรายได้และค่าใช้จ่ายเพื่อเช็กงบของคุณ</p>
+    </div>
+    <aside class="hero-aside">
+      <strong>เห็นภาพค่าใช้จ่ายทั้งหมด</strong>
+      <p>
+        ค่าผ่อนรถ + ค่าใช้รถ
+        <br>
+        เทียบกับรายได้และเงินเก็บ
+      </p>
+    </aside>
+  </section>
+  <div class="steps" aria-label="ขั้นตอนคำนวณ">
+    <span><i class="step-number">1</i>กรอกแผนผ่อน</span><span><i class="step-number">2</i>กรอกรายรับและรายจ่าย</span><span><i class="step-number">3</i>ดูค่างวดและเงินเหลือ</span>
+  </div>
+  <p class="notice">เครื่องมือวางแผนเบื้องต้น ใช้ดอกเบี้ยแบบเงินต้นคงที่ (Flat Rate) ค่าเริ่มต้นทั้งหมดเป็นตัวอย่างสมมติ ไม่ใช่ข้อเสนอสินเชื่อหรืออัตราปัจจุบันของธนาคาร คำนวณในเบราว์เซอร์โดยไม่ส่งรายได้และรายจ่ายไปเก็บบนเซิร์ฟเวอร์</p>
+  <form id="finance-form" class="finance-flow" novalidate>
+    <section id="finance-plan" class="panel">
+      <h2>1. ราคารถและแผนผ่อน</h2>
+      {{ number("price", "ราคารถ (บาท)", price, min=1000) }}
+      {{ number("down", "เงินดาวน์ (บาท)", initial_down) }}
+      {{ number("rate", "ดอกเบี้ย Flat Rate ต่อปี (%)", 3, max=30, step=0.01) }}
+      {{ number("months", "จำนวนงวด (เดือน)", 60, min=1, max=120) }}
+      <details class="form-details">
+        <summary>ค่าธรรมเนียมเพิ่มเติม (ถ้ามี)</summary>
+        {{ number("upfrontFees", "ค่าใช้จ่ายวันออกรถเพิ่มเติม (บาท)", 0) }}
+        {{ number("monthlyFees", "ค่าใช้จ่ายที่เพิ่มในค่างวดต่อเดือน เช่น ภาษีตามใบเสนอราคา (บาท)", 0, step=0.01) }}
+      </details>
+      <p>ใช้ใบเสนอราคาจริงกรอกอัตราดอกเบี้ยและภาษี/ค่าธรรมเนียม เครื่องมือไม่บวก VAT ให้เอง และไม่รองรับงวดบอลลูนหรือยอดชำระก้อนท้าย</p>
+    </section>
+    <button type="submit" id="payment-submit">1. ดูค่างวดก่อน</button>
+    <section id="finance-basic" class="panel" hidden tabindex="-1" aria-live="polite">
+      <h2>ค่างวดเบื้องต้น</h2>
+      <strong class="estimate-price" id="basic-payment"></strong>
+      <p id="basic-summary"></p>
+      <p>ยังไม่ได้เทียบกับรายได้และค่าใช้จ่ายของคุณ</p>
+      <button type="button" id="budget-open">2. เช็กว่าผ่อนไหวไหม (ไม่บังคับ)</button>
+    </section>
+    <fieldset id="finance-budget" class="panel" hidden disabled>
+      <legend>2. รายรับและรายจ่ายจริงต่อเดือน</legend>
+      <p>กรอกข้อมูลของคุณเอง หากไม่มีค่าใช้จ่ายในช่องใด ให้กรอก 0</p>
+      {{ number("income", "รายได้สุทธิที่ได้รับจริงต่อเดือน (บาท)", min=1, placeholder="กรอกรายได้จริง") }}
+      {% set hint = "กรอกจำนวนจริง หรือ 0" %}
+      {{ number("debt", "ยอดผ่อนหนี้เดิมต่อเดือน ไม่รวมรถคันนี้ (บาท)", placeholder=hint) }}
+      {{ number("living", "ค่าใช้จ่ายจำเป็น เช่น ที่พัก อาหาร ต่อเดือน (บาท)", placeholder=hint) }}
+      {{ number("savings", "เงินที่ตั้งใจเก็บ/สำรองต่อเดือน (บาท)", placeholder=hint) }}
+      {{ number("running", "ค่าใช้รถต่อเดือน เช่น น้ำมัน ที่จอด ประกันและซ่อมบำรุงเฉลี่ย (บาท)", placeholder=hint) }}
+      {{ number("debtRatio", "เพดานผ่อนหนี้รวมที่คุณตั้งเอง (% ของรายได้)", 30, min=1, max=100) }}
+      <button type="submit" id="budget-submit">ดูค่างวดและเงินเหลือต่อเดือน</button>
+    </fieldset>
+  </form>
+  <p id="finance-error" role="alert"></p>
+  <noscript>ต้องเปิด JavaScript เพื่อคำนวณ</noscript>
+  <section id="finance-result" hidden aria-live="polite" tabindex="-1" aria-label="ผลคำนวณประมาณการ">
+    <h2>ผลคำนวณประมาณการ</h2>
+    <p id="budget-status"></p>
+    <div class="finance-cards">
+      <article><span>ค่างวดพื้นฐานต่อเดือน</span><strong id="out-payment"></strong>
+      </article>
+      <article><span>รวมค่างวด + ค่าใช้รถ + ค่าเพิ่มในงวด</span><strong id="out-monthlyCar"></strong>
+      </article>
+      <article><span>เงินเหลือหลังหักค่าใช้จ่ายและเป้าหมายเงินเก็บ</span><strong id="out-afterSavings"></strong>
+      </article>
+      <article><span>งบค่างวดพื้นฐานตามแผนที่กรอก</span><strong id="out-budget"></strong>
+      </article>
+    </div>
+    <dl class="specs">
+      <div>
+        <dt>ยอดกู้</dt>
+        <dd id="out-loan">
+        </dd>
+      </div>
+      <div>
+        <dt>ดอกเบี้ยตลอดสัญญา</dt>
+        <dd id="out-interest">
+        </dd>
+      </div>
+      <div>
+        <dt>เงินดาวน์ + ค่าใช้จ่ายวันออกรถ</dt>
+        <dd id="out-upfront">
+        </dd>
+      </div>
+      <div>
+        <dt>รวมเงินดาวน์ + ยอดผ่อน + ค่าใช้จ่ายที่กรอก (ไม่รวมค่าใช้รถรายเดือน)</dt>
+        <dd id="out-total">
+        </dd>
+      </div>
+      <div>
+        <dt>เงินเหลือก่อนแยกเงินเก็บ</dt>
+        <dd id="out-remaining">
+        </dd>
+      </div>
+      <div>
+        <dt>สัดส่วนเงินดาวน์</dt>
+        <dd id="out-down-percent">
+        </dd>
+      </div>
+    </dl>
+    <p id="down-suggestion"></p>
+    <h2>เปรียบเทียบระยะผ่อน</h2>
+    <p>ใช้ราคา เงินดาวน์ และดอกเบี้ยเดียวกันทุกระยะเพื่อเปรียบเทียบเท่านั้น ข้อเสนอจริงอาจใช้อัตราต่างกัน ผ่อนนานลดค่างวดแต่เพิ่มดอกเบี้ยรวมเมื่ออัตราเท่ากัน</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ระยะผ่อน</th>
+            <th>ค่างวดพื้นฐาน/เดือน (บาท)</th>
+            <th>ดอกเบี้ยรวม (บาท)</th>
+            <th>เงินเหลือหลังเป้าหมายเงินเก็บ/เดือน (บาท)</th>
+            <th>เทียบงบ</th>
+          </tr>
+        </thead>
+        <tbody id="term-options">
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>สูตรและข้อสมมติ</summary>
+      <p id="formula"></p>
+      <p>งบค่างวด = ค่าน้อยกว่าระหว่าง (รายได้ × เพดานหนี้ − หนี้เดิม − ค่าเพิ่มในงวด) และ (รายได้ − หนี้เดิม − ค่าครองชีพ − เงินเก็บ − ค่าใช้รถ − ค่าเพิ่มในงวด) โดยไม่ให้ต่ำกว่า 0</p>
+      <p>Flat Rate ไม่ใช่อัตราแบบลดต้นลดดอกที่มีตัวเลขเท่ากัน ผลนี้ไม่รวมเงื่อนไขสินเชื่อจริง ค่าใช้จ่ายที่ไม่ได้กรอก การเปลี่ยนอัตรา หรือเงื่อนไขปิดบัญชีก่อนกำหนด การอนุมัติและยอดเรียกเก็บจริงขึ้นกับผู้ให้สินเชื่อ</p>
+      <p>อ้างอิงวิธีคิดดอกเบี้ย: <a href="https://www.bot.or.th/th/satang-story/rights-responsibility/flat-effective.html"
+                                    target="_blank"
+                                    rel="noopener">ธนาคารแห่งประเทศไทย — ดอกเบี้ยเงินกู้แบบเงินต้นคงที่</a></p>
+    </details>
+  </section>
+  <script type="module" src="/static/finance.mjs?v=20261112-customer"></script>
+{% endblock %}

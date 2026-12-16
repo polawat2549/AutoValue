@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="eyebrow">ค้นหารถ · เปรียบเทียบราคา · วางแผนค่าผ่อน</span>
+      <h1>
+        เลือกรถที่ใช่
+        <br>
+        ในงบที่คุณวางแผนได้
+      </h1>
+      <p>ค้นหารถ ดูรายละเอียด แล้วคำนวณค่าผ่อนก่อนตัดสินใจ</p>
+      <div class="hero-actions">
+        <a class="button" href="#car-search">ค้นหารถในงบของคุณ</a>
+        <a class="button button-secondary" href="/finance">คำนวณค่าผ่อนก่อนเลือกรถ</a>
+      </div>
+    </div>
+    <aside class="hero-aside">
+      <strong>เริ่มต้นได้ใน 3 ขั้นตอน</strong>
+      <p>
+        01 เลือกรถที่สนใจ
+        <br>
+        02 ดูรูปและรายละเอียด
+        <br>
+        03 เช็กค่าผ่อนกับงบของคุณ
+      </p>
+    </aside>
+  </section>
+  <div class="notice"><strong>เว็บไซต์สาธิต:</strong> ประกาศ AutoValue DEMO เป็นข้อมูลสมมติ ไม่มีรถขายจริง ราคาและอุปกรณ์ไม่ได้ผ่านการตรวจสอบ</div>
+
+  {% include "components/search_bar.html" %}
+
+  {% if active_filters %}
+    <nav class="search-filters" aria-label="เงื่อนไขค้นหาที่ใช้อยู่">
+      <span>เงื่อนไข:</span>
+      {% for filter in active_filters %}
+        <a data-filter="{{ filter.key }}"
+           href="{{ filter.remove_url }}"
+           aria-label="ล้าง {{ filter.label }}">{{ filter.label }} <span aria-hidden="true">×</span></a>
+      {% endfor %}
+      <a data-clear-filters="true" href="{{ clear_filters_url }}">ล้างตัวกรองทั้งหมด</a>
+    </nav>
+  {% endif %}
+  <div class="section-heading">
+    <h2>รถที่ตรงกับการค้นหา <span class="muted">{{ cars|length }} คัน</span></h2>
+    <p>หน้าที่ {{ number }} · สูงสุด 100 ประกาศต่อหน้า</p>
+  </div>
+  <div class="cards">
+    {% for car in cars %}
+      {% include "components/car_card.html" %}
+    {% else %}
+      <div class="empty-state">
+        <h3>{{ 'กรุณาตรวจสอบงบที่กรอก' if error else 'ยังไม่พบรถที่ตรงกับเงื่อนไข' }}</h3>
+        <p>ลองเปลี่ยนชื่อรุ่น เพิ่มงบสูงสุด หรือล้างตัวกรองเพื่อดูรถทั้งหมด</p>
+        <a class="button button-secondary" href="{{ clear_filters_url }}">ล้างตัวกรองเพื่อดูรถทั้งหมด</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" %}
+{% endblock %}

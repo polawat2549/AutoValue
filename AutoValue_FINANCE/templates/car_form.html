@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ 'แก้ไขประกาศรถ' if car and car.id else 'เพิ่มรถของคุณ' }}</h1>
+  <p class="form-intro">กรอกข้อมูลหลักของรถ แล้วเพิ่มรูปและรายละเอียดเพิ่มเติมได้หลังบันทึก</p>
+  <p role="alert">{{ error }}</p>
+  <form method="post" action="/cars/save" enctype="multipart/form-data">
+    {% include "components/car_fields.html" %}
+    {% for key,label in [('accident_free','ผู้ขายระบุว่าไม่เคยชน'),('original_paint','ผู้ขายระบุว่าสีเดิม')] %}
+      <label>
+        <input type="checkbox" name="{{ key }}" value="true" {% if car and car[key] %}checked{% endif %}>{{ label }}
+      </label>
+    {% endfor %}
+    <fieldset class="panel">
+      <legend>การขายและการติดต่อ</legend>
+      <div class="form-grid">
+        <label>
+          จังหวัดที่ดูรถ<input name="province" maxlength="50" placeholder="เช่น เชียงใหม่" value="{{ car.province if car else '' }}">
+        </label>
+        <label>
+          ประเภทผู้ขาย
+          <select name="seller_type">
+            <option value="">ไม่ระบุ</option>
+            <option value="private" {% if car and car.seller_type=='private' %}selected{% endif %}>เจ้าของขายเอง</option>
+            <option value="dealer" {% if car and car.seller_type=='dealer' %}selected{% endif %}>เต็นท์รถ</option>
+          </select>
+        </label>
+        <label>
+          สถานะการขาย
+          <select name="sale_status">
+            {% for key,text in statuses.items() %}
+              <option value="{{ key }}" {% if car and car.sale_status==key %}selected{% endif %}>{{ text }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          เบอร์โทร (ไม่บังคับ)<input type="tel" name="phone" maxlength="15" value="{{ car.phone if car else '' }}">
+        </label>
+        <label>
+          LINE ID (ไม่บังคับ)<input name="line_id" maxlength="20" value="{{ car.line_id if car else '' }}">
+        </label>
+      </div>
+      <p class="muted">เบอร์โทรและ LINE ที่กรอกจะแสดงต่อสาธารณะในหน้ารถจนกว่าจะเปลี่ยนเป็นขายแล้ว</p>
+    </fieldset>
+    <label>
+      รูปภาพ JPG / PNG / WEBP สูงสุด 5 MB<input name="image" type="file" accept="image/jpeg,image/png,image/webp">
+    </label>
+    <button>บันทึกข้อมูลรถ</button>
+  </form>
+{% endblock %}

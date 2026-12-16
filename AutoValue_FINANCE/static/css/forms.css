@@ -1,0 +1,26 @@
+.auth-switch {
+  margin-top: 24px;
+}
+.card-body > form button {
+  background: #fff;
+  color: #9c3434;
+  border-color: #dbb7b7;
+  margin-top: 18px;
+}
+.card-body > form button:hover {
+  background: #fff1f1;
+}
+
+.form-details {
+  padding: 16px;
+  margin: 20px 0 0;
+  border-radius: 8px;
+  background: #f8faf9;
+}
+#finance-result:focus {
+  outline: none;
+}
+#finance-result:focus-visible {
+  outline: 3px solid #227c61;
+  outline-offset: 6px;
+}
