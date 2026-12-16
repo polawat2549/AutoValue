@@ -27,6 +27,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if defined AUTOVALUE_SETUP_GMAIL goto mail
+if exist "%LOCALAPPDATA%\AutoValue\gmail.xml" goto mail
 ".venv\Scripts\python.exe" start.py
+goto done
+:mail
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy RemoteSigned -File ".\launch_mail.ps1"
+:done
 if errorlevel 1 echo Startup failed. Read the error above. If port 8000 is busy, close the other server.
 pause

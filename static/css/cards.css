@@ -1,0 +1,38 @@
+.car-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.car-actions form {
+  margin: 0;
+  display: flex;
+  flex: 1;
+}
+.car-actions button,
+.car-actions a {
+  font-size: 13px;
+  min-height: 44px;
+  margin: 0;
+  width: 100%;
+  padding: 9px 12px;
+}
+.compare-table td,
+.compare-table th {
+  min-width: 210px;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.compare-table td {
+  white-space: pre-wrap;
+}
+.compare-table th:first-child {
+  min-width: 150px;
+}
+.compare-table th form button {
+  margin-top: 12px;
+}
+.cards .card-footer {
+  margin-top: 16px;
+}

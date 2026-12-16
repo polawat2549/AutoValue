@@ -9,3 +9,8 @@ static/uploads
 static/models
 .git
 .env
+
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.env.*

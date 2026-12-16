@@ -8,3 +8,9 @@ reconstruction_jobs/
 static/uploads/
 static/models/
 .env
+
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.env.*
+!.env.example

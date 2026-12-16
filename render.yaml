@@ -19,4 +19,4 @@ services:
       - key: ALLOW_INDEXING
         value: "1"
       - key: SEED_DEMO
-        value: "1"
+        value: "0"

@@ -1,0 +1,23 @@
+<article id="listing-{{ car.id }}">
+  {% if car.image %}
+    <img src="{{ car.image }}" alt="{{ car.brand }} {{ car.model }}" loading="lazy">
+  {% else %}
+    <div class="no-photo">
+      {{ car.brand }}<small>ยังไม่มีรูปถ่ายของรถคันนี้</small>
+    </div>
+  {% endif %}
+  <div class="card-body">
+    <span class="tag">{{ 'ดูโมเดล 3D ได้' if car.model_path else 'ประกาศรถ' }}</span>
+    <h2>
+      <a href="/cars/{{ car.id }}">{{ car.brand }} {{ car.model }}</a>
+    </h2>
+    <p>{{ car.trim }}{% if car.trim %} · {% endif %}ปี {{ car.year }} · {{ '{:,}'.format(car.mileage) }} กม.</p><strong class="car-price">{{ '{:,}'.format(car.price) }} บาท</strong>
+    <p>{{ statuses[car.sale_status] }} · {{ car.province or 'ไม่ระบุจังหวัด' }}</p>
+    <p>ผู้ลงประกาศ: {{ car.seller }}{% if car.seller_verified %} · ผู้ดูแลยืนยันตัวตนแล้ว{% endif %}</p>
+    {% include "car_actions.html" %}
+    <div class="card-footer">
+      <span>รายละเอียดและภาพรถ</span>
+      <a href="/cars/{{ car.id }}">ดูรถคันนี้ →</a>
+    </div>
+  </div>
+</article>

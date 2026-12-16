@@ -1,0 +1,26 @@
+<details class="panel" {% if not user.email_verified %}open{% endif %}>
+  <summary>ความปลอดภัยบัญชี · {{ 'ยืนยันอีเมลแล้ว' if user.email_verified else 'ยังไม่ยืนยันอีเมล' }}</summary>
+  {% if not user.email_verified and not mail_ready %}
+    <p role="status">ระบบส่งรหัสยืนยันอีเมลยังไม่พร้อม กรุณากลับมายืนยันภายหลัง</p>
+  {% elif not user.email_verified %}
+    <p>ใช้รหัส 6 หลักจากอีเมล {{ user.email }} ภายใน 10 นาที การยืนยันอีเมลแยกจากการตรวจตัวตนผู้ขาย</p>
+    {% if request.query_params.get("check")=="retry" %}
+      <p role="alert">รหัสไม่ถูกต้องหรือหมดอายุ</p>
+    {% endif %}
+    <form method="post" action="/account/verify">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>
+        รหัสยืนยันอีเมล<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" required>
+      </label>
+      <button>ยืนยันอีเมล</button>
+    </form>
+    <form method="post" action="/account/resend">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="button-secondary">ขอรหัสอีกครั้ง (เว้น 60 วินาที)</button>
+    </form>
+  {% endif %}
+  <form method="post" action="/account/logout-all">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="button-secondary">ออกจากระบบทุกอุปกรณ์</button>
+  </form>
+</details>
