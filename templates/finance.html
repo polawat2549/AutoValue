@@ -1,4 +1,13 @@
 {% extends "base.html" %}
+{% macro number(name, label, value=none, min=0, max=100000000, step=1, placeholder=none) %}
+  <label for="fin-{{ name }}">
+    {{ label }}
+    <input id="fin-{{ name }}" name="{{ name }}" type="number" required
+           min="{{ min }}" max="{{ max }}" step="{{ step }}"
+           {% if value is not none %}value="{{ value }}"{% endif %}
+           {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+  </label>
+{% endmacro %}
 {% block content %}
   <section class="hero">
     <div>
@@ -26,40 +35,14 @@
   <form id="finance-form" class="finance-flow" novalidate>
     <section id="finance-plan" class="panel">
       <h2>1. ราคารถและแผนผ่อน</h2>
-      <label for="fin-price">
-        ราคารถ (บาท)<input id="fin-price" name="price" type="number" value="{{ price }}" min="1000" max="100000000" step="1" required>
-      </label>
-      <label for="fin-down">
-        เงินดาวน์ (บาท)<input id="fin-down" name="down" type="number" value="{{ initial_down }}" min="0" max="100000000" step="1" required>
-      </label>
-      <label for="fin-rate">
-        ดอกเบี้ย Flat Rate ต่อปี (%)<input id="fin-rate" name="rate" type="number" value="3" min="0" max="30" step="0.01" required>
-      </label>
-      <label for="fin-months">
-        จำนวนงวด (เดือน)<input id="fin-months" name="months" type="number" value="60" min="1" max="120" step="1" required>
-      </label>
+      {{ number("price", "ราคารถ (บาท)", price, min=1000) }}
+      {{ number("down", "เงินดาวน์ (บาท)", initial_down) }}
+      {{ number("rate", "ดอกเบี้ย Flat Rate ต่อปี (%)", 3, max=30, step=0.01) }}
+      {{ number("months", "จำนวนงวด (เดือน)", 60, min=1, max=120) }}
       <details class="form-details">
         <summary>ค่าธรรมเนียมเพิ่มเติม (ถ้ามี)</summary>
-        <label for="fin-upfrontFees">
-          ค่าใช้จ่ายวันออกรถเพิ่มเติม (บาท)<input id="fin-upfrontFees"
-                                                  name="upfrontFees"
-                                                  type="number"
-                                                  value="0"
-                                                  min="0"
-                                                  max="100000000"
-                                                  step="1"
-                                                  required>
-        </label>
-        <label for="fin-monthlyFees">
-          ค่าใช้จ่ายที่เพิ่มในค่างวดต่อเดือน เช่น ภาษีตามใบเสนอราคา (บาท)<input id="fin-monthlyFees"
-                                                                                name="monthlyFees"
-                                                                                type="number"
-                                                                                value="0"
-                                                                                min="0"
-                                                                                max="100000000"
-                                                                                step="0.01"
-                                                                                required>
-        </label>
+        {{ number("upfrontFees", "ค่าใช้จ่ายวันออกรถเพิ่มเติม (บาท)", 0) }}
+        {{ number("monthlyFees", "ค่าใช้จ่ายที่เพิ่มในค่างวดต่อเดือน เช่น ภาษีตามใบเสนอราคา (บาท)", 0, step=0.01) }}
       </details>
       <p>ใช้ใบเสนอราคาจริงกรอกอัตราดอกเบี้ยและภาษี/ค่าธรรมเนียม เครื่องมือไม่บวก VAT ให้เอง และไม่รองรับงวดบอลลูนหรือยอดชำระก้อนท้าย</p>
     </section>
@@ -74,67 +57,13 @@
     <fieldset id="finance-budget" class="panel" hidden disabled>
       <legend>2. รายรับและรายจ่ายจริงต่อเดือน</legend>
       <p>กรอกข้อมูลของคุณเอง หากไม่มีค่าใช้จ่ายในช่องใด ให้กรอก 0</p>
-      <label for="fin-income">
-        รายได้สุทธิที่ได้รับจริงต่อเดือน (บาท)<input id="fin-income"
-                                                     name="income"
-                                                     type="number"
-                                                     min="1"
-                                                     max="100000000"
-                                                     step="1"
-                                                     required
-                                                     placeholder="กรอกรายได้จริง">
-      </label>
-      <label for="fin-debt">
-        ยอดผ่อนหนี้เดิมต่อเดือน ไม่รวมรถคันนี้ (บาท)<input id="fin-debt"
-                                                           name="debt"
-                                                           type="number"
-                                                           min="0"
-                                                           max="100000000"
-                                                           step="1"
-                                                           required
-                                                           placeholder="กรอกจำนวนจริง หรือ 0">
-      </label>
-      <label for="fin-living">
-        ค่าใช้จ่ายจำเป็น เช่น ที่พัก อาหาร ต่อเดือน (บาท)<input id="fin-living"
-                                                                name="living"
-                                                                type="number"
-                                                                min="0"
-                                                                max="100000000"
-                                                                step="1"
-                                                                required
-                                                                placeholder="กรอกจำนวนจริง หรือ 0">
-      </label>
-      <label for="fin-savings">
-        เงินที่ตั้งใจเก็บ/สำรองต่อเดือน (บาท)<input id="fin-savings"
-                                                    name="savings"
-                                                    type="number"
-                                                    min="0"
-                                                    max="100000000"
-                                                    step="1"
-                                                    required
-                                                    placeholder="กรอกจำนวนจริง หรือ 0">
-      </label>
-      <label for="fin-running">
-        ค่าใช้รถต่อเดือน เช่น น้ำมัน ที่จอด ประกันและซ่อมบำรุงเฉลี่ย (บาท)<input id="fin-running"
-                                                                                 name="running"
-                                                                                 type="number"
-                                                                                 min="0"
-                                                                                 max="100000000"
-                                                                                 step="1"
-                                                                                 required
-                                                                                 placeholder="กรอกจำนวนจริง หรือ 0">
-      </label>
-      <label for="fin-debtRatio">
-        เพดานผ่อนหนี้รวมที่คุณตั้งเอง (% ของรายได้)<input id="fin-debtRatio"
-                                                          name="debtRatio"
-                                                          type="number"
-                                                          min="1"
-                                                          max="100"
-                                                          step="1"
-                                                          value="30"
-                                                          required>
-      </label>
-      <p>30% เป็นค่าเริ่มต้นของสถานการณ์จำลอง ปรับได้ตามแผนของคุณ ไม่ใช่เกณฑ์อนุมัติของธนาคาร อย่ากรอกค่าใช้รถซ้ำกับค่าใช้จ่ายจำเป็น</p>
+      {{ number("income", "รายได้สุทธิที่ได้รับจริงต่อเดือน (บาท)", min=1, placeholder="กรอกรายได้จริง") }}
+      {% set hint = "กรอกจำนวนจริง หรือ 0" %}
+      {{ number("debt", "ยอดผ่อนหนี้เดิมต่อเดือน ไม่รวมรถคันนี้ (บาท)", placeholder=hint) }}
+      {{ number("living", "ค่าใช้จ่ายจำเป็น เช่น ที่พัก อาหาร ต่อเดือน (บาท)", placeholder=hint) }}
+      {{ number("savings", "เงินที่ตั้งใจเก็บ/สำรองต่อเดือน (บาท)", placeholder=hint) }}
+      {{ number("running", "ค่าใช้รถต่อเดือน เช่น น้ำมัน ที่จอด ประกันและซ่อมบำรุงเฉลี่ย (บาท)", placeholder=hint) }}
+      {{ number("debtRatio", "เพดานผ่อนหนี้รวมที่คุณตั้งเอง (% ของรายได้)", 30, min=1, max=100) }}
       <button type="submit" id="budget-submit">ดูค่างวดและเงินเหลือต่อเดือน</button>
     </fieldset>
   </form>

@@ -1,21 +1,16 @@
-import json
-
 from fastapi import Form, HTTPException, Request
 
-from app.modules.cars.repository import available, return_path
+from app.modules.cars.repository import available, car_specs, return_path
 
 
 def compare_ids(request):
     ids = []
     for value in request.cookies.get("compare", "").split(",")[:10]:
-        if (
-            value.isascii()
-            and value.isdigit()
-            and len(value) <= 19
-            and 0 < int(value) < 2**63
-            and int(value) not in ids
-        ):
-            ids.append(int(value))
+        if not (value.isascii() and value.isdigit() and len(value) <= 19):
+            continue
+        car_id = int(value)
+        if 0 < car_id < 2**63 and car_id not in ids:
+            ids.append(car_id)
     return ids[:3]
 
 
@@ -26,14 +21,7 @@ def install(app, db, page, require_csrf, redirect):
         with db() as c:
             entries = [{"id": key, "car": available(c, key)} for key in ids]
         for entry in entries:
-            try:
-                entry["specs"] = (
-                    json.loads(entry["car"]["specs"] or "{}") if entry["car"] else {}
-                )
-            except (ValueError, TypeError):
-                entry["specs"] = {}
-            if not isinstance(entry["specs"], dict):
-                entry["specs"] = {}
+            entry["specs"] = car_specs(entry["car"])
         return page(request, "compare.html", entries=entries, limit_error=bool(full))
 
     @app.post("/compare/{car_id}")

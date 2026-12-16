@@ -73,22 +73,17 @@ def home(
             )
         ]
 
+    filters = {
+        "q": q,
+        "brand": brand,
+        "max_price": max_price,
+        "sort": sort,
+        "province": province,
+        "sale_status": sale_status,
+    }
+
     def link(number):
-        return (
-            "/?"
-            + urlencode(
-                {
-                    "q": q,
-                    "brand": brand,
-                    "max_price": max_price,
-                    "sort": sort,
-                    "province": province,
-                    "sale_status": sale_status,
-                    "p": number,
-                }
-            )
-            + "#car-search"
-        )
+        return "/?" + urlencode({**filters, "p": number}) + "#car-search"
 
     return page(
         request,
@@ -97,16 +92,11 @@ def home(
         following=link(p + 1) if len(cars) > 100 else "",
         number=p,
         cars=[] if error else cars[:100],
-        q=q,
-        brand=brand,
-        max_price=max_price,
         error=error,
-        sort=sort,
         sort_options=SEARCH_SORTS,
-        province=province,
         provinces=provinces,
-        sale_status=sale_status,
-        **search_controls(q, brand, max_price, sort, province, sale_status),
+        **filters,
+        **search_controls(filters, budget, error),
     )
 
 
@@ -124,18 +114,7 @@ def parse_budget(value):
     return int(value), ""
 
 
-def search_controls(
-    q: str, brand: str, max_price: str, sort: str, province="", sale_status=""
-) -> dict:
-    values = {
-        "q": q,
-        "brand": brand,
-        "max_price": max_price,
-        "sort": sort,
-        "province": province,
-        "sale_status": sale_status,
-    }
-    budget, error = parse_budget(max_price)
+def search_controls(values, budget, error):
     filters = []
     for key, label in [
         ("q", "ชื่อรถ"),
@@ -158,5 +137,5 @@ def search_controls(
         )
     return {
         "active_filters": filters,
-        "clear_filters_url": "/?" + urlencode({"sort": sort}),
+        "clear_filters_url": "/?" + urlencode({"sort": values["sort"]}),
     }

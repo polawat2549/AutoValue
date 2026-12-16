@@ -7,7 +7,4 @@ ROOT = Path(__file__).resolve().parents[1]
 _demo_dir = TemporaryDirectory(prefix="autovalue-demo-")
 DATA = Path(_demo_dir.name)
 DB = DATA / "autovalue.db"
-SITE_URL = ""
-INDEXING = False
-SECURE_COOKIES = True
 logger = logging.getLogger(__name__)

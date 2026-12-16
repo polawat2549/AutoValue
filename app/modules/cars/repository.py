@@ -1,3 +1,4 @@
+import json
 from urllib.parse import urlsplit
 
 
@@ -6,6 +7,16 @@ def available(c, car_id):
         "SELECT cars.*,users.name AS seller FROM cars JOIN users ON users.id=cars.user_id WHERE cars.id=? AND cars.is_visible=1 AND users.is_active=1",
         (car_id,),
     ).fetchone()
+
+
+def car_specs(car):
+    if not car:
+        return {}
+    try:
+        specs = json.loads(car["specs"] or "{}")
+    except (ValueError, TypeError):
+        return {}
+    return specs if isinstance(specs, dict) else {}
 
 
 def return_path(value, car_id):

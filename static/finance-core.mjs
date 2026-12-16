@@ -16,17 +16,16 @@ export function calculate(input) {
   };
   const x = {};
   for (const [key, [min, max]] of Object.entries(limits)) {
-    const value = input[key];
+    const raw = input[key];
+    const value = Number(raw);
     if (
-      value === null ||
-      value === undefined ||
-      String(value).trim() === "" ||
-      !Number.isFinite(Number(value)) ||
-      Number(value) < min ||
-      Number(value) > max
+      String(raw ?? "").trim() === "" ||
+      !Number.isFinite(value) ||
+      value < min ||
+      value > max
     )
       throw new Error("กรุณากรอกข้อมูลให้ครบและอยู่ในช่วงที่กำหนด");
-    x[key] = Number(value);
+    x[key] = value;
   }
   if (!Number.isInteger(x.months)) throw new Error("จำนวนเดือนต้องเป็นจำนวนเต็ม");
   if (x.down > x.price) throw new Error("เงินดาวน์ต้องไม่เกินราคารถ");

@@ -1,30 +1,7 @@
-.admin-search {
-  display: flex;
-  align-items: end;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.admin-search label {
-  flex: 1;
-  min-width: 180px;
-}
-.admin-search button {
-  margin: 0;
-}
-.admin-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.admin-actions form {
-  margin: 0;
-}
-.admin-actions button {
-  margin: 0;
-  font-size: 13px;
-}
 .admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
   margin-top: 20px;
 }
@@ -32,51 +9,8 @@
   padding: 10px;
 }
 
-.admin-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
-  margin-bottom: 28px;
-}
-.admin-tabs a {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 10px 14px;
-  min-height: 44px;
-}
-.admin-tabs a[aria-current="page"] {
-  background: var(--accent);
-  color: white;
-}
-.audit-event pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: var(--bg);
-  padding: 16px;
-  border-radius: 8px;
-  max-height: 360px;
-  overflow: auto;
-  font-size: 13px;
-}
-.audit-event .form-grid > div {
-  min-width: 0;
-}
-.confirm-phrase,
-.backup-name {
-  overflow-wrap: anywhere;
-}
-.confirm-phrase {
-  display: block;
-}
 .finance-cards a {
   color: inherit;
-}
-.admin-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 .table-scroll td form button {
   font-size: 13px;
@@ -84,13 +18,6 @@
 }
 .hero > form > button {
   margin-top: 0;
-}
-.audit-event {
-  min-width: 0;
-}
-.audit-event p,
-.audit-event small {
-  overflow-wrap: anywhere;
 }
 .notice {
   overflow-wrap: anywhere;

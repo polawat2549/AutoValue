@@ -1,9 +1,8 @@
-import json
-
 from fastapi import HTTPException, Request
 
 from app.core.pages import page
 from app.database.connection import db
+from app.modules.cars.repository import car_specs
 from app.modules.valuation.router import estimate
 
 
@@ -18,15 +17,11 @@ def car_detail(request: Request, car_id: int):
     if not car:
         raise HTTPException(404)
     try:
-        specs = json.loads(car["specs"] or "{}")
-    except (ValueError, TypeError):
-        specs = {}
-    if not isinstance(specs, dict):
-        specs = {}
-    try:
         valuation = estimate(
             car["brand"], car["model"], car["year"], car["mileage"], car["trim"]
         )
     except HTTPException:
         valuation = {"available": False}
-    return page(request, "detail.html", car=car, specs=specs, valuation=valuation)
+    return page(
+        request, "detail.html", car=car, specs=car_specs(car), valuation=valuation
+    )

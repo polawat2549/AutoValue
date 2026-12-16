@@ -11,15 +11,7 @@ function text(id, value) {
 }
 function update(assess = false) {
   try {
-    const inputs = assess
-      ? form.querySelectorAll("input")
-      : document.querySelector("#finance-plan").querySelectorAll("input");
-    for (const input of inputs) {
-      if (!input.reportValidity()) {
-        result.hidden = true;
-        return;
-      }
-    }
+    const section = assess ? form : document.querySelector("#finance-plan");
     const values = {
       income: 0,
       debt: 0,
@@ -27,17 +19,14 @@ function update(assess = false) {
       savings: 0,
       running: 0,
       debtRatio: 30,
-      ...Object.fromEntries(new FormData(form)),
     };
-    if (!assess)
-      Object.assign(values, {
-        income: 0,
-        debt: 0,
-        living: 0,
-        savings: 0,
-        running: 0,
-        debtRatio: 30,
-      });
+    for (const input of section.querySelectorAll("input")) {
+      if (!input.reportValidity()) {
+        result.hidden = true;
+        return;
+      }
+      values[input.name] = input.value;
+    }
     const r = calculate(values);
     text("finance-error", "");
     const basic = document.querySelector("#finance-basic");
@@ -53,7 +42,6 @@ function update(assess = false) {
       return;
     }
     result.hidden = false;
-    text("finance-error", "");
     for (const key of [
       "loan",
       "interest",
