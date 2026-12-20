@@ -13,7 +13,7 @@
 สมัครสมาชิกในเว็บหลักก่อน จากนั้นเจ้าของเครื่องใช้คำสั่งในโฟลเดอร์โปรเจกต์:
 
 ```powershell
-.\.venv\Scripts\python.exe set_admin.py polawat.boll@gmail.com
+.\.venv\Scripts\python.exe set_admin.py admin@example.invalid
 ```
 
 ถอนสิทธิ์โดยเพิ่ม `--revoke` ท้ายคำสั่ง การสมัครสมาชิกปกติไม่สามารถให้สิทธิ์แอดมินตัวเองได้ ไม่มีรหัสผ่านแอดมินตั้งต้น
