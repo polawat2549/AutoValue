@@ -1,4 +1,5 @@
 # Other checkouts, working copies and local tooling
+/.local-only/
 /AutoValue_REFACTOR/
 /AutoValue_RENDER_DEMO/
 /AutoValue_SOURCE/
@@ -82,7 +83,7 @@ reconstruction_jobs/
 *.xlsx
 *.xls
 !/AutoValue_FINANCE/sample_comparables.csv
-!/AutoValue_FINANCE/authorized_comparables_template(1).csv
+!/AutoValue_FINANCE/authorized_comparables_template.csv
 /AutoValue_FINANCE/data/*
 !/AutoValue_FINANCE/data/sample-price-references.csv
 

@@ -3,6 +3,9 @@ services:
   - type: web
     name: autovalue
     runtime: docker
+    branch: portfolio
+    rootDir: AutoValue_FINANCE
+    autoDeployTrigger: "off"
     plan: starter
     healthCheckPath: /health
     disk:
